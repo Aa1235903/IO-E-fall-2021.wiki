@@ -3,8 +3,8 @@
 #define lightPin                        A3                 
 #define voltagePin                      A0                 
 #define buttonTriggerValue              HIGH               
-#define ledOn                           HIGH               //turn on LED lifht
-#define ledOff                          LOW                //tuen off LED light
+#define ledOn                           HIGH               
+#define ledOff                          LOW                
 
 int readLightValue = 0;                                    
 int readVoltageValue = 0;                                  
@@ -38,12 +38,12 @@ void loop() {
     }
   }
 
-  if (buttonState == false) {                                   //turn the potentiometer, the LED light will become dark
+  if (buttonState == false) {                                   
     readVoltageValue = analogRead(voltagePin);
     int temp = map(readVoltageValue, 0, 1023, 0, 255);
     analogWrite(ledPin, temp);
   }
-  else {                                                        //light sensor will control the LED light
+  else {                                                        
     readLightValue = analogRead(lightPin);
     Serial.print("readLightValue:");
     Serial.println(readLightValue);
